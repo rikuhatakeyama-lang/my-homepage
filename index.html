@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一期一会 — 自己紹介</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@200;300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&family=Zen+Old+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --kuro: #1a1714;
+  --sumi: #2c2825;
+  --cha: #3d3530;
+  --kitsune: #6b5b4e;
+  --tobi: #8b7355;
+  --kinu: #c4b59a;
+  --washi: #ddd5c4;
+  --shiro: #ede8df;
+  --matcha: #4a5a3c;
+  --matcha-deep: #2d3a25;
+  --kin: #a8935a;
+  --kin-muted: #8a7a50;
+  --aka: #6b3a3a;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tobi) var(--sumi);
+}
+
+body {
+  font-family: 'Noto Serif JP', serif;
+  background-color: var(--kuro);
+  color: var(--kinu);
+  overflow-x: hidden;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+}
+
+/* === Washi paper texture overlay === */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* === Entrance curtain (noren) === */
+.noren {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--kuro);
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+.noren.lifted {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.noren-inner {
+  text-align: center;
+  cursor: pointer;
+}
+
+.noren-kanji {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--washi);
+  letter-spacing: 0.3em;
+  writing-mode: vertical-rl;
+  display: inline-block;
+  opacity: 0;
+  animation: inkReveal 2s ease forwards 0.5s;
+}
+
+.noren-subtitle {
+  font-size: 0.75rem;
+  color: var(--kitsune);
+  margin-top: 2rem;
+  letter-spacing: 0.4em;
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards 2s;
+}
+
+.noren-enter {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 0.6em 2.5em;
+  border: 1px solid var(--kitsune);
+  color: var(--kinu);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0;
+  animation: fadeIn 1.5s ease forwards 2.8s;
+  transition: all 0.6s ease;
+}
+
+.noren-enter:hover {
+  border-color: var(--kin-muted);
+  color: var(--kin);
+  background: rgba(168, 147, 90, 0.05);
+}
+
+@keyframes inkReveal {
+  0% { opacity: 0; transform: translateY(20px); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* === Steam particles === */
+.steam-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.steam {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: radial-gradient(circle, rgba(200, 190, 170, 0.15), transparent);
+  border-radius: 50%;
+  animation: steamRise linear infinite;
+}
+
+@keyframes steamRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-100vh) translateX(var(--drift)) scale(var(--scale-end));
+    opacity: 0;
+  }
+}
+
+/* === Main content === */
+main {
+  position: relative;
+  z-index: 5;
+}
+
+/* === Hero section === */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 2rem;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 1px;
+  height: 30vh;
+  background: linear-gradient(to bottom, transparent, var(--kitsune), transparent);
+  opacity: 0.3;
+}
+
+.hero-content {
+  text-align: center;
+  position: relative;
+}
+
+.hero-name-vertical {
+  font-family: 'Zen Old Mincho', serif;
+  writing-mode: vertical-rl;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  color: var(--washi);
+  display: inline-block;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.hero-name-vertical::before {
+  content: '';
+  position: absolute;
+  top: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--kin-muted);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+
+.hero-title {
+  font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+  font-weight: 300;
+  color: var(--kitsune);
+  letter-spacing: 0.5em;
+  margin-top: 1rem;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-scroll span {
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: var(--kitsune);
+  writing-mode: vertical-rl;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--kitsune), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50% { opacity: 0.7; transform: scaleY(1.3); }
+}
+
+/* === Sections === */
+.section {
+  padding: clamp(4rem, 10vw, 8rem) clamp(2rem, 8vw, 6rem);
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.section-header {
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-number {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 0.65rem;
+  color: var(--kin-muted);
+  letter-spacing: 0.5em;
+  display: block;
+  margin-bottom: 0.8rem;
+  opacity: 0.6;
+}
+
+.section-title {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 400;
+  color: var(--washi);
+  letter-spacing: 0.15em;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -0.8rem;
+  left: 0;
+  width: 2rem;
+  height: 1px;
+  background: var(--kin-muted);
+}
+
+.section-title-en {
+  font-size: 0.6rem;
+  font-weight: 300;
+  color: var(--kitsune);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin-top: 1.2rem;
+  display: block;
+}
+
+/* === Dividers === */
+.divider {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--cha), transparent);
+  opacity: 0.4;
+}
+
+/* === About section === */
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 2px 1.8fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.about-side {
+  writing-mode: vertical-rl;
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 0.85rem;
+  color: var(--kitsune);
+  letter-spacing: 0.3em;
+  line-height: 2.2;
+  padding-top: 1rem;
+  justify-self: end;
+}
+
+.about-line {
+  width: 1px;
+  height: 100%;
+  min-height: 200px;
+  background: linear-gradient(to bottom, var(--kin-muted), transparent);
+  opacity: 0.3;
+  justify-self: center;
+}
+
+.about-text p {
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+  font-weight: 300;
+  line-height: 2.2;
+  color: var(--kinu);
+  margin-bottom: 1.5rem;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* === Skills section with tokonoma layout === */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.skill-card {
+  padding: 1.8rem;
+  border: 1px solid rgba(107, 91, 78, 0.15);
+  background: rgba(44, 40, 37, 0.3);
+  position: relative;
+  transition: all 0.8s ease;
+}
+
+.skill-card:hover {
+  border-color: rgba(168, 147, 90, 0.2);
+  background: rgba(44, 40, 37, 0.5);
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 0;
+  background: var(--matcha);
+  transition: height 0.8s ease;
+}
+
+.skill-card:hover::before {
+  height: 100%;
+}
+
+.skill-kanji {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 1.8rem;
+  color: var(--washi);
+  margin-bottom: 0.3rem;
+}
+
+.skill-name {
+  font-size: 0.7rem;
+  color: var(--kin-muted);
+  letter-spacing: 0.3em;
+  margin-bottom: 1rem;
+}
+
+.skill-desc {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--kitsune);
+  line-height: 1.9;
+}
+
+/* === Philosophy / 座右の銘 === */
+.philosophy {
+  text-align: center;
+  padding: clamp(5rem, 12vw, 10rem) 2rem;
+}
+
+.philosophy-quote {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+  font-weight: 400;
+  color: var(--washi);
+  letter-spacing: 0.2em;
+  line-height: 2;
+  position: relative;
+  display: inline-block;
+}
+
+.philosophy-quote::before,
+.philosophy-quote::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 1px;
+  background: var(--kin-muted);
+  opacity: 0.4;
+}
+
+.philosophy-quote::before {
+  top: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.philosophy-quote::after {
+  bottom: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.philosophy-source {
+  font-size: 0.75rem;
+  color: var(--kitsune);
+  letter-spacing: 0.4em;
+  margin-top: 3rem;
+}
+
+.philosophy-meaning {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--kitsune);
+  max-width: 500px;
+  margin: 2rem auto 0;
+  line-height: 2;
+  opacity: 0.7;
+}
+
+/* === Timeline / 経歴 === */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--kin-muted), var(--cha), transparent);
+  opacity: 0.3;
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 2.5rem;
+  padding-left: 1.5rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2rem;
+  top: 0.5rem;
+  width: 5px;
+  height: 5px;
+  background: var(--matcha);
+  border-radius: 50%;
+  transform: translateX(-2px);
+}
+
+.timeline-year {
+  font-size: 0.65rem;
+  color: var(--kin-muted);
+  letter-spacing: 0.4em;
+}
+
+.timeline-title {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 1rem;
+  color: var(--washi);
+  margin: 0.3rem 0;
+  letter-spacing: 0.1em;
+}
+
+.timeline-desc {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--kitsune);
+  line-height: 1.8;
+}
+
+/* === Contact === */
+.contact-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.contact-text {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--kitsune);
+  line-height: 2;
+  max-width: 500px;
+}
+
+.contact-links {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  text-decoration: none;
+  color: var(--kinu);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid rgba(107, 91, 78, 0.2);
+  transition: all 0.6s ease;
+  position: relative;
+}
+
+.contact-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--kin-muted);
+  transition: width 0.6s ease;
+}
+
+.contact-link:hover {
+  border-color: rgba(168, 147, 90, 0.3);
+  color: var(--kin);
+}
+
+.contact-link:hover::before {
+  width: 100%;
+}
+
+.contact-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  padding: 4rem 2rem;
+  position: relative;
+}
+
+footer::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: var(--kin-muted);
+  border-radius: 50%;
+  margin: 0 auto 2rem;
+  opacity: 0.4;
+}
+
+.footer-stamp {
+  font-family: 'Zen Old Mincho', serif;
+  font-size: 1.2rem;
+  color: var(--aka);
+  border: 2px solid var(--aka);
+  display: inline-block;
+  padding: 0.4em 0.5em;
+  line-height: 1;
+  opacity: 0.5;
+  margin-bottom: 1.5rem;
+}
+
+.footer-text {
+  font-size: 0.6rem;
+  color: var(--kitsune);
+  letter-spacing: 0.5em;
+  opacity: 0.4;
+}
+
+/* === Reveal animations === */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.15s; }
+.reveal-delay-2 { transition-delay: 0.3s; }
+.reveal-delay-3 { transition-delay: 0.45s; }
+.reveal-delay-4 { transition-delay: 0.6s; }
+
+/* === Responsive === */
+@media (max-width: 680px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .about-side {
+    writing-mode: horizontal-tb;
+    justify-self: start;
+    font-size: 0.8rem;
+  }
+  .about-line {
+    display: none;
+  }
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-links {
+    flex-direction: column;
+    width: 100%;
+  }
+  .contact-link {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* === Enso circle decoration === */
+.enso {
+  position: absolute;
+  width: clamp(200px, 30vw, 350px);
+  height: clamp(200px, 30vw, 350px);
+  border: 1px solid rgba(107, 91, 78, 0.06);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.enso-1 {
+  top: 20%;
+  right: -5%;
+}
+
+.enso-2 {
+  top: 55%;
+  left: -8%;
+}
+</style>
+</head>
+<body>
+
+<!-- Entrance Noren -->
+<div class="noren" id="noren">
+  <div class="noren-inner">
+    <div class="noren-kanji">一期一会</div>
+    <div class="noren-subtitle">ー ひとつの出会いを大切に ー</div>
+    <button class="noren-enter" onclick="enterSite()">入 室</button>
+  </div>
+</div>
+
+<!-- Steam particles -->
+<div class="steam-container" id="steamContainer"></div>
+
+<!-- Decorative enso circles -->
+<div class="enso enso-1"></div>
+<div class="enso enso-2"></div>
+
+<main>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content reveal">
+      <div class="hero-name-vertical">山 田 太 郎</div>
+      <div class="hero-title">ソフトウェアエンジニア ・ 東京</div>
+    </div>
+    <div class="hero-scroll">
+      <span>参る</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="section-header reveal">
+      <span class="section-number">壱</span>
+      <h2 class="section-title">自己紹介</h2>
+      <span class="section-title-en">About</span>
+    </div>
+    <div class="about-layout">
+      <div class="about-side reveal reveal-delay-1">
+        静かなる<br>情熱を持ち<br>日々精進
+      </div>
+      <div class="about-line reveal reveal-delay-2"></div>
+      <div class="about-text reveal reveal-delay-2">
+        <p>
+          東京を拠点に活動するエンジニアです。日々の暮らしの中にある「静けさ」と「美しさ」を大切にしながら、ものづくりに携わっています。
+        </p>
+        <p>
+          茶の湯の精神に通じる「引き算の美学」を信条に、無駄を削ぎ落とし、本質だけを残すことを心がけています。必要なものだけを、必要なだけ。それが私の考えるよい仕事です。
+        </p>
+        <p>
+          自然の中を歩くこと、一杯の茶を丁寧に点てること、そして静かに考える時間を愛しています。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Skills -->
+  <section class="section" id="skills">
+    <div class="section-header reveal">
+      <span class="section-number">弐</span>
+      <h2 class="section-title">得意なこと</h2>
+      <span class="section-title-en">Skills & Interests</span>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal reveal-delay-1">
+        <div class="skill-kanji">構</div>
+        <div class="skill-name">設計・構築</div>
+        <p class="skill-desc">堅牢で美しいアーキテクチャを設計し、長く使い続けられるシステムを構築します。</p>
+      </div>
+      <div class="skill-card reveal reveal-delay-2">
+        <div class="skill-kanji">繋</div>
+        <div class="skill-name">フロントエンド</div>
+        <p class="skill-desc">人と技術をつなぐインターフェースを、細部まで丁寧に作り込みます。</p>
+      </div>
+      <div class="skill-card reveal reveal-delay-3">
+        <div class="skill-kanji">流</div>
+        <div class="skill-name">バックエンド</div>
+        <p class="skill-desc">水の流れのように自然で、滞りのないデータの流れを設計します。</p>
+      </div>
+      <div class="skill-card reveal reveal-delay-4">
+        <div class="skill-kanji">整</div>
+        <div class="skill-name">DevOps</div>
+        <p class="skill-desc">開発から運用までの道筋を整え、チームが本質に集中できる環境を作ります。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Timeline -->
+  <section class="section" id="career">
+    <div class="section-header reveal">
+      <span class="section-number">参</span>
+      <h2 class="section-title">歩み</h2>
+      <span class="section-title-en">Career</span>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-year">二〇二〇 —</div>
+        <div class="timeline-title">某テクノロジー企業 — シニアエンジニア</div>
+        <p class="timeline-desc">大規模システムの設計・開発をリードし、チームの技術力向上に努めています。</p>
+      </div>
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-year">二〇一七 — 二〇二〇</div>
+        <div class="timeline-title">スタートアップ — フルスタックエンジニア</div>
+        <p class="timeline-desc">少人数のチームで、企画からリリースまで一貫して携わりました。</p>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-year">二〇一三 — 二〇一七</div>
+        <div class="timeline-title">大学院 — 情報工学研究科</div>
+        <p class="timeline-desc">分散システムとヒューマンコンピュータインタラクションを研究。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Philosophy -->
+  <section class="philosophy" id="philosophy">
+    <div class="section-header reveal" style="text-align: center;">
+      <span class="section-number">肆</span>
+      <h2 class="section-title" style="display: block;">座右の銘</h2>
+      <span class="section-title-en">Philosophy</span>
+    </div>
+    <div class="reveal" style="margin-top: 3rem;">
+      <div class="philosophy-quote">
+        日日是好日
+      </div>
+      <p class="philosophy-meaning">
+        どんな日であっても、その一日をかけがえのないものとして受け入れ、<br>
+        今この瞬間に心を込めて生きる。
+      </p>
+      <p class="philosophy-source">— 雲門文偃</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="section-header reveal">
+      <span class="section-number">伍</span>
+      <h2 class="section-title">お問い合わせ</h2>
+      <span class="section-title-en">Contact</span>
+    </div>
+    <div class="contact-layout">
+      <p class="contact-text reveal reveal-delay-1">
+        お気軽にお声がけください。<br>
+        一杯の茶を囲むように、ゆっくりとお話しできれば幸いです。
+      </p>
+      <div class="contact-links reveal reveal-delay-2">
+        <a href="mailto:hello@example.com" class="contact-link">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 4 10 8 10-8"/>
+          </svg>
+          hello@example.com
+        </a>
+        <a href="#" class="contact-link">
+          <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="reveal">
+    <div class="footer-stamp">印</div>
+    <p class="footer-text">© 二〇二六 — 山田太郎</p>
+  </div>
+</footer>
+
+<script>
+// === Entrance ===
+function enterSite() {
+  document.getElementById('noren').classList.add('lifted');
+  document.body.style.overflow = 'auto';
+  setTimeout(() => {
+    document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+  }, 400);
+}
+
+// Prevent scroll until entered
+document.body.style.overflow = 'hidden';
+
+// === Steam particles ===
+function createSteam() {
+  const container = document.getElementById('steamContainer');
+  const count = 20;
+  for (let i = 0; i < count; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'steam';
+    const size = Math.random() * 3 + 1;
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.bottom = -10 + 'px';
+    particle.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+    particle.style.setProperty('--scale-end', (Math.random() * 3 + 2));
+    particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+    particle.style.animationDelay = (Math.random() * 15) + 's';
+    container.appendChild(particle);
+  }
+}
+createSteam();
+
+// === Scroll reveal ===
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, {
+  threshold: 0.15,
+  rootMargin: '0px 0px -40px 0px'
+});
+
+document.querySelectorAll('.reveal').forEach(el => {
+  // Don't observe hero reveals — those are triggered by entrance
+  if (!el.closest('.hero')) {
+    observer.observe(el);
+  }
+});
+</script>
+
+</body>
+</html>
